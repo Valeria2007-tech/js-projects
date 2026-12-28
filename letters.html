@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter counter</title>
+<style>
+body { font-family: Verdana, sans-serif; max-width: 640px; margin: auto; padding: 20px; }
+button, input { font: inherit; padding: 6px 10px; }
+.hidden { display: none; }
+.table { display: flex; gap: 40px; }
+ul { list-style: none; padding: 0; }
+</style>
+</head>
+<body>
+<h1>Letter counter</h1>
+<form>
+  <label for="word">Sentence</label>
+  <input id="word" required>
+  <button type="submit">Count letters</button>
+</form>
+<section class="hidden">
+  <button type="button">Sort by count</button>
+  <div class="table"><ul id="letters"></ul><ul id="amount"></ul></div>
+</section>
+<script>
+"use strict";
+let letters = [];
+let amounts = [];
+let currentSentence = "";
+
+document.addEventListener("DOMContentLoaded", init);
+
+function init() {
+  document.querySelector("form").addEventListener("submit", handleUserInput);
+  document.querySelector("section button").addEventListener("click", handleSort);
+}
+
+function handleUserInput(e) {
+  e.preventDefault();
+  currentSentence = document.querySelector("#word").value;
+  letters = splitAndFilterSpaces(currentSentence);
+  amounts = letters.map(calculateFrequency);
+  showFrequencyTable();
+}
+
+function splitAndFilterSpaces(sentence) {
+  const uniqueLetters = [];
+  sentence.split("").forEach((character) => {
+    if (character !== " " && !uniqueLetters.includes(character)) {
+      uniqueLetters.push(character);
+    }
+  });
+  return uniqueLetters;
+}
+
+function calculateFrequency(letter) {
+  let count = 0;
+  currentSentence.split("").forEach((character) => {
+    if (character === letter) count++;
+  });
+  return count;
+}
+
+function renderList(list, selector) {
+  const $container = document.querySelector(selector);
+  $container.innerHTML = "";
+  list.forEach((item) => {
+    $container.insertAdjacentHTML("beforeend", `<li>${item}</li>`);
+  });
+}
+
+function showFrequencyTable() {
+  renderList(letters, "#letters");
+  renderList(amounts, "#amount");
+  document.querySelector("section").classList.remove("hidden");
+}
+
+function handleSort() {
+  // sort letters by their count, then rebuild the counts so they stay matched
+  letters.sort((a, b) => calculateFrequency(a) - calculateFrequency(b));
+  amounts = letters.map(calculateFrequency);
+  showFrequencyTable();
+}
+</script>
+</body>
+</html>

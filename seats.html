@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat booking</title>
+<style>
+body { font-family: Verdana, sans-serif; max-width: 640px; margin: auto; padding: 20px; }
+button, input { font: inherit; padding: 6px 10px; }
+ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+li { border: 1px solid #555; padding: 8px 12px; cursor: pointer; }
+.selected { background: #ffe066; color: black; }
+.allocated, .occupied { background: #bbb; color: black; cursor: default; }
+</style>
+</head>
+<body>
+<h1>Seat booking</h1>
+<p>Click a person, then click a seat.</p>
+<ul class="people"></ul>
+<main>
+  <h2>VIP</h2><ul class="vip"></ul>
+  <h2>Regular</h2><ul class="regular"></ul>
+  <h2>Budget</h2><ul class="budget"></ul>
+</main>
+<script>
+"use strict";
+const people = ["Alex", "Maria", "John", "Emma", "David"];
+const ticketBuyers = {};
+let selectedPerson = null;
+
+const peopleList = document.querySelector(".people");
+people.forEach((person) => {
+  peopleList.insertAdjacentHTML("beforeend", `<li>${person}</li>`);
+});
+
+const seatCategories = { vip: 5, regular: 10, budget: 15 };
+Object.entries(seatCategories).forEach(([category, amount]) => {
+  const list = document.querySelector("." + category);
+  Array.from({ length: amount }).forEach((_, index) => {
+    const number = index + 1;
+    list.insertAdjacentHTML("beforeend",
+      `<li data-category="${category}" data-seat-number="${number}">${category.toUpperCase()} ${number}</li>`);
+  });
+});
+
+peopleList.addEventListener("click", (event) => {
+  const person = event.target.closest("li");
+  if (!person || person.classList.contains("allocated")) return;
+  peopleList.querySelector(".selected")?.classList.remove("selected");
+  person.classList.add("selected");
+  selectedPerson = person.textContent;
+});
+
+const main = document.querySelector("main");
+main.addEventListener("click", (event) => {
+  const seat = event.target.closest("li");
+  if (!seat || !main.contains(seat) || !selectedPerson) return;
+  if (seat.classList.contains("occupied")) return;
+
+  ticketBuyers[selectedPerson] = {
+    category: seat.dataset.category,
+    seat: Number(seat.dataset.seatNumber)
+  };
+
+  seat.textContent += " - " + selectedPerson;
+  seat.classList.add("occupied");
+
+  peopleList.querySelector(".selected")?.classList.remove("selected");
+  peopleList.querySelectorAll("li").forEach((person) => {
+    if (person.textContent === selectedPerson) person.classList.add("allocated");
+  });
+
+  selectedPerson = null;
+  console.log(ticketBuyers);
+});
+</script>
+</body>
+</html>
