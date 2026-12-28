@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My code explained</title><style>
+body{font-family:Verdana,sans-serif;max-width:900px;margin:auto;padding:16px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px}
+pre{background:#eef2f7;color:#111;padding:6px;margin:0;white-space:pre-wrap}
+.row{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:4px}
+.row p{margin:4px 0} li{margin:8px 0} .hidden{display:none}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style></head><body><p><a href="index.html">Home</a></p><h1>My code explained</h1>
+<h2>Letter counter</h2>
+<div class="row"><pre>"use strict";</pre><p>Strict mode: mistakes such as undeclared variables become errors</p></div>
+<div class="row"><pre>let letters = [];</pre><p>Empty array for the unique characters</p></div>
+<div class="row"><pre>let amounts = [];</pre><p>Empty array for their counts</p></div>
+<div class="row"><pre>let currentSentence = "";</pre><p>Holds the text that was typed</p></div>
+<div class="row"><pre>document.addEventListener("DOMContentLoaded", init);</pre><p>Run init once the HTML has loaded</p></div>
+<div class="row"><pre>function init() {</pre><p>Setup function</p></div>
+<div class="row"><pre>  document.querySelector("form").addEventListener("submit", handleUserInput);</pre><p>When the form is submitted, run handleUserInput</p></div>
+<div class="row"><pre>  document.querySelector("section button").addEventListener("click", handleSort);</pre><p>When the sort button is clicked, run handleSort</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<div class="row"><pre>function handleUserInput(e) {</pre><p>Submit handler; e is the event</p></div>
+<div class="row"><pre>  e.preventDefault();</pre><p>Stop the form from reloading the page</p></div>
+<div class="row"><pre>  currentSentence = document.querySelector("#word").value;</pre><p>Read the input's text and store it</p></div>
+<div class="row"><pre>  letters = splitAndFilterSpaces(currentSentence);</pre><p>Get each different character once</p></div>
+<div class="row"><pre>  amounts = letters.map(calculateFrequency);</pre><p>Make a new array with the count of each letter</p></div>
+<div class="row"><pre>  showFrequencyTable();</pre><p>Draw the lists</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<div class="row"><pre>function splitAndFilterSpaces(sentence) {</pre><p>Returns the unique characters of a sentence</p></div>
+<div class="row"><pre>  const uniqueLetters = [];</pre><p>Start with an empty array</p></div>
+<div class="row"><pre>  sentence.split("").forEach((character) =&gt; {</pre><p>Cut the text into characters and visit each one</p></div>
+<div class="row"><pre>    if (character !== " " &amp;&amp; !uniqueLetters.includes(character)) {</pre><p>If it is not a space and not saved yet</p></div>
+<div class="row"><pre>      uniqueLetters.push(character);</pre><p>Save it</p></div>
+<div class="row"><pre>    }</pre><p>Closes the block above</p></div>
+<div class="row"><pre>  });</pre><p>Closes the block above</p></div>
+<div class="row"><pre>  return uniqueLetters;</pre><p>Give the array back</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<div class="row"><pre>function calculateFrequency(letter) {</pre><p>Counts how often one letter appears</p></div>
+<div class="row"><pre>  let count = 0;</pre><p>Start at zero</p></div>
+<div class="row"><pre>  currentSentence.split("").forEach((character) =&gt; {</pre><p>Visit every character of the sentence</p></div>
+<div class="row"><pre>    if (character === letter) count++;</pre><p>Add 1 when it matches</p></div>
+<div class="row"><pre>  });</pre><p>Closes the block above</p></div>
+<div class="row"><pre>  return count;</pre><p>Give the number back</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<div class="row"><pre>function renderList(list, selector) {</pre><p>Shows an array inside a list element</p></div>
+<div class="row"><pre>  const $container = document.querySelector(selector);</pre><p>Find the list using the selector</p></div>
+<div class="row"><pre>  $container.innerHTML = "";</pre><p>Empty the list so nothing is doubled</p></div>
+<div class="row"><pre>  list.forEach((item) =&gt; {</pre><p>Visit every item</p></div>
+<div class="row"><pre>    $container.insertAdjacentHTML("beforeend", `&lt;li&gt;${item}&lt;/li&gt;`);</pre><p>Add an li with the item at the end</p></div>
+<div class="row"><pre>  });</pre><p>Closes the block above</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<div class="row"><pre>function showFrequencyTable() {</pre><p>Updates the whole result on screen</p></div>
+<div class="row"><pre>  renderList(letters, "#letters");</pre><p>Show the letters</p></div>
+<div class="row"><pre>  renderList(amounts, "#amount");</pre><p>Show the counts</p></div>
+<div class="row"><pre>  document.querySelector("section").classList.remove("hidden");</pre><p>Make the hidden section visible</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<div class="row"><pre>function handleSort() {</pre><p>Sort button handler</p></div>
+<div class="row"><pre>  // sort letters by their count, then rebuild the counts so they stay matched</pre><p>A comment: the computer ignores it</p></div>
+<div class="row"><pre>  letters.sort((a, b) =&gt; calculateFrequency(a) - calculateFrequency(b));</pre><p>Order letters from lowest to highest count</p></div>
+<div class="row"><pre>  amounts = letters.map(calculateFrequency);</pre><p>Make a new array with the count of each letter</p></div>
+<div class="row"><pre>  showFrequencyTable();</pre><p>Draw the lists</p></div>
+<div class="row"><pre>}</pre><p>Closes the block above</p></div>
+<h2>Seat booking</h2>
+<div class="row"><pre>"use strict";</pre><p>Strict mode: mistakes such as undeclared variables become errors</p></div>
+<div class="row"><pre>const people = ["Alex", "Maria", "John", "Emma", "David"];</pre><p>Array of names</p></div>
+<div class="row"><pre>const ticketBuyers = {};</pre><p>Empty object to store who sits where</p></div>
+<div class="row"><pre>let selectedPerson = null;</pre><p>Nobody is selected yet</p></div>
+<div class="row"><pre>const peopleList = document.querySelector(".people");</pre><p>Find the element with class people</p></div>
+<div class="row"><pre>people.forEach((person) =&gt; {</pre><p>Visit each name</p></div>
+<div class="row"><pre>  peopleList.insertAdjacentHTML("beforeend", `&lt;li&gt;${person}&lt;/li&gt;`);</pre><p>Add the name as a list item</p></div>
+<div class="row"><pre>});</pre><p>Closes the block above</p></div>
+<div class="row"><pre>const seatCategories = { vip: 5, regular: 10, budget: 15 };</pre><p>Object: seat type and how many</p></div>
+<div class="row"><pre>Object.entries(seatCategories).forEach(([category, amount]) =&gt; {</pre><p>Visit each type with its amount</p></div>
+<div class="row"><pre>  const list = document.querySelector("." + category);</pre><p>Find the list for this seat type</p></div>
+<div class="row"><pre>  Array.from({ length: amount }).forEach((_, index) =&gt; {</pre><p>Repeat once per seat</p></div>
+<div class="row"><pre>    const number = index + 1;</pre><p>index starts at 0, so add 1</p></div>
+<div class="row"><pre>    list.insertAdjacentHTML("beforeend",</pre><p>Add a seat at the end of the list</p></div>
+<div class="row"><pre>      `&lt;li data-category="${category}" data-seat-number="${number}"&gt;${category.toUpperCase()} ${number}&lt;/li&gt;`);</pre><p>The HTML of the seat, with its data saved in data- attributes</p></div>
+<div class="row"><pre>  });</pre><p>Closes the block above</p></div>
+<div class="row"><pre>});</pre><p>Closes the block above</p></div>
+<div class="row"><pre>peopleList.addEventListener("click", (event) =&gt; {</pre><p>One listener for all names (delegation)</p></div>
+<div class="row"><pre>  const person = event.target.closest("li");</pre><p>Find the li that was clicked</p></div>
+<div class="row"><pre>  if (!person || person.classList.contains("allocated")) return;</pre><p>Stop if no name was clicked or they already have a seat</p></div>
+<div class="row"><pre>  peopleList.querySelector(".selected")?.classList.remove("selected");</pre><p>Unhighlight the selected name, if there is one (?.)</p></div>
+<div class="row"><pre>  person.classList.add("selected");</pre><p>Highlight the clicked name</p></div>
+<div class="row"><pre>  selectedPerson = person.textContent;</pre><p>Remember the name</p></div>
+<div class="row"><pre>});</pre><p>Closes the block above</p></div>
+<div class="row"><pre>const main = document.querySelector("main");</pre><p>Find the seating area</p></div>
+<div class="row"><pre>main.addEventListener("click", (event) =&gt; {</pre><p>One listener for all seats (delegation)</p></div>
+<div class="row"><pre>  const seat = event.target.closest("li");</pre><p>Find the li that was clicked</p></div>
+<div class="row"><pre>  if (!seat || !main.contains(seat) || !selectedPerson) return;</pre><p>Stop if it is not a seat or nobody is selected</p></div>
+<div class="row"><pre>  if (seat.classList.contains("occupied")) return;</pre><p>Stop if the seat is taken</p></div>
+<div class="row"><pre>  ticketBuyers[selectedPerson] = {</pre><p>Save an entry under the person's name</p></div>
+<div class="row"><pre>    category: seat.dataset.category,</pre><p>The seat type, read from data-category</p></div>
+<div class="row"><pre>    seat: Number(seat.dataset.seatNumber)</pre><p>The seat number, turned from text into a number</p></div>
+<div class="row"><pre>  };</pre><p>Closes the block above</p></div>
+<div class="row"><pre>  seat.textContent += " - " + selectedPerson;</pre><p>Write the name on the seat</p></div>
+<div class="row"><pre>  seat.classList.add("occupied");</pre><p>Mark the seat as taken</p></div>
+<div class="row"><pre>  peopleList.querySelector(".selected")?.classList.remove("selected");</pre><p>Unhighlight the selected name, if there is one (?.)</p></div>
+<div class="row"><pre>  peopleList.querySelectorAll("li").forEach((person) =&gt; {</pre><p>Visit all the names</p></div>
+<div class="row"><pre>    if (person.textContent === selectedPerson) person.classList.add("allocated");</pre><p>Give that person the class allocated</p></div>
+<div class="row"><pre>  });</pre><p>Closes the block above</p></div>
+<div class="row"><pre>  selectedPerson = null;</pre><p>Clear the selection for the next booking</p></div>
+<div class="row"><pre>  console.log(ticketBuyers);</pre><p>Print all bookings in the console</p></div>
+<div class="row"><pre>});</pre><p>Closes the block above</p></div>
+</body></html>
