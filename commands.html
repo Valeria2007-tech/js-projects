@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands</title><style>
+body{font-family:Verdana,sans-serif;max-width:900px;margin:auto;padding:16px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px}
+pre{background:#eef2f7;color:#111;padding:6px;margin:0;white-space:pre-wrap}
+.row{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:4px}
+.row p{margin:4px 0} li{margin:8px 0} .hidden{display:none}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style></head><body><p><a href="index.html">Home</a></p><h1>Commands</h1>
+<input type="search" placeholder="Type letters, for example: is" aria-label="Search commands">
+<ul>
+<li><code>querySelector(css)</code>: first element that matches</li>
+<li><code>querySelectorAll(css)</code>: all matches, as a NodeList</li>
+<li><code>closest(css)</code>: the element itself or nearest ancestor that matches</li>
+<li><code>matches(css)</code>: true if the element matches</li>
+<li><code>contains(node)</code>: true if node is inside the element</li>
+<li><code>parentElement</code>: the parent element</li>
+<li><code>children</code>: the child elements</li>
+<li><code>firstElementChild</code>: first child element</li>
+<li><code>lastElementChild</code>: last child element</li>
+<li><code>nextElementSibling</code>: next element on the same level</li>
+<li><code>previousElementSibling</code>: previous element on the same level</li>
+<li><code>addEventListener(type, fn)</code>: run fn when the event happens</li>
+<li><code>removeEventListener(type, fn)</code>: stop listening</li>
+<li><code>DOMContentLoaded</code>: event: HTML is loaded</li>
+<li><code>click</code>: event: element is clicked</li>
+<li><code>submit</code>: event: form is sent</li>
+<li><code>input</code>: event: value changes while typing</li>
+<li><code>change</code>: event: value change is confirmed</li>
+<li><code>e.target</code>: element where the event started</li>
+<li><code>e.currentTarget</code>: element that has the listener</li>
+<li><code>e.preventDefault()</code>: stop the default action</li>
+<li><code>e.stopPropagation()</code>: stop bubbling</li>
+<li><code>textContent</code>: read or set text</li>
+<li><code>innerHTML</code>: read or set the HTML inside</li>
+<li><code>insertAdjacentHTML(position, html)</code>: add HTML: beforebegin, afterbegin, beforeend, afterend</li>
+<li><code>remove()</code>: delete the element</li>
+<li><code>classList.add(name)</code>: add a class</li>
+<li><code>classList.remove(name)</code>: remove a class</li>
+<li><code>classList.toggle(name)</code>: switch a class on or off</li>
+<li><code>classList.contains(name)</code>: true if it has the class</li>
+<li><code>getAttribute(name)</code>: read an attribute</li>
+<li><code>setAttribute(name, value)</code>: set an attribute</li>
+<li><code>removeAttribute(name)</code>: delete an attribute</li>
+<li><code>hasAttribute(name)</code>: true if the attribute exists</li>
+<li><code>dataset.name</code>: read or set data-name</li>
+<li><code>value</code>: text of a form field</li>
+<li><code>checked</code>: true if a checkbox is ticked</li>
+<li><code>forEach(fn)</code>: run fn for every item</li>
+<li><code>map(fn)</code>: new array of results</li>
+<li><code>filter(fn)</code>: new array of items that pass</li>
+<li><code>find(fn)</code>: first item that passes</li>
+<li><code>findIndex(fn)</code>: position of that item</li>
+<li><code>some(fn)</code>: true if any item passes</li>
+<li><code>every(fn)</code>: true if all items pass</li>
+<li><code>includes(x)</code>: true if x is in the array or string</li>
+<li><code>indexOf(x)</code>: position of x, or -1</li>
+<li><code>push(x)</code>: add at the end</li>
+<li><code>pop()</code>: remove the last</li>
+<li><code>shift()</code>: remove the first</li>
+<li><code>unshift(x)</code>: add at the start</li>
+<li><code>splice(start, count)</code>: remove or insert items</li>
+<li><code>slice(start, end)</code>: copy a part</li>
+<li><code>join(sep)</code>: array to string</li>
+<li><code>split(sep)</code>: string to array</li>
+<li><code>sort(fn)</code>: sort the array itself</li>
+<li><code>reverse()</code>: reverse the array itself</li>
+<li><code>length</code>: number of items or characters</li>
+<li><code>toUpperCase()</code>: capital letters</li>
+<li><code>toLowerCase()</code>: small letters</li>
+<li><code>trim()</code>: remove spaces at both ends</li>
+<li><code>Object.keys(obj)</code>: array of keys</li>
+<li><code>Object.values(obj)</code>: array of values</li>
+<li><code>Object.entries(obj)</code>: array of [key, value] pairs</li>
+<li><code>Number(x)</code>: turn into a number</li>
+<li><code>parseInt(text, 10)</code>: whole number from text</li>
+<li><code>String(x)</code>: turn into text</li>
+<li><code>isNaN(x)</code>: true if x is not a number</li>
+<li><code>Number.isInteger(x)</code>: true if a whole number</li>
+<li><code>Array.isArray(x)</code>: true if an array</li>
+<li><code>Array.from(x)</code>: make an array</li>
+<li><code>Math.random()</code>: number from 0 up to 1</li>
+<li><code>Math.floor(x)</code>: round down</li>
+<li><code>Math.round(x)</code>: round to nearest</li>
+<li><code>Math.max(a, b)</code>: the biggest</li>
+<li><code>Math.min(a, b)</code>: the smallest</li>
+<li><code>let</code>: variable that can be reassigned</li>
+<li><code>const</code>: cannot be reassigned</li>
+<li><code>function</code>: a reusable block of code</li>
+<li><code>return</code>: give a value back and stop</li>
+<li><code>if / else</code>: run code depending on a condition</li>
+<li><code>for...of</code>: loop over values</li>
+<li><code>for...in</code>: loop over object keys</li>
+<li><code>===</code>: equal value and type</li>
+<li><code>!==</code>: not equal</li>
+<li><code>&amp;&amp;</code>: and</li>
+<li><code>||</code>: or</li>
+<li><code>!</code>: not</li>
+<li><code>?.</code>: continue only if not null or undefined</li>
+<li><code>`${x}`</code>: template literal: put values in text</li>
+<li><code>() =&gt; {}</code>: arrow function</li>
+<li><code>console.log(x)</code>: print in the console</li>
+<li><code>getElementById</code>: NOT ALLOWED, use querySelector</li>
+<li><code>createElement</code>: NOT ALLOWED, use insertAdjacentHTML</li>
+</ul>
+<script>
+"use strict";
+document.querySelector("input").addEventListener("input", (e) => {
+  const term = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("li").forEach(($li) => {
+    const name = $li.querySelector("code").textContent.toLowerCase();
+    $li.classList.toggle("hidden", !name.includes(term));
+  });
+});
+</script></body></html>
