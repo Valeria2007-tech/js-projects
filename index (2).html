@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web frontend practice sheet</title>
+<style>
+body{font-family:Verdana,sans-serif;max-width:760px;margin:auto;padding:16px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px;position:sticky;top:0}
+pre{background:#eef2f7;color:#111;padding:12px;overflow-x:auto}
+.hidden{display:none}
+</style></head><body>
+<h1>Web frontend practice sheet</h1>
+<p><a href="letters.html">Letter counter</a> | <a href="seats.html">Seat booking</a> | <a href="code.html">My code explained</a> | <a href="commands.html">All commands</a></p>
+<p>Mock exam: <a href="https://leho-howest.instructure.com/courses/33721/pages/10-dot-2-mock-exam">Leho page</a> |
+<a href="https://leho-howest.instructure.com/courses/33721/files/6871075?wrap=1">brief</a> |
+<a href="https://gitlab.com/howest-cit/cs/2026-2027/s1/web-front-end/mock-exams">repo</a> |
+<a href="https://leho-howest.instructure.com/courses/33721/files/6870180?module_item_id=1398002">source files</a></p>
+<input type="search" placeholder="Search: closest, form, sort..." aria-label="Search">
+<main>
+<article data-keys="load domcontentloaded init strict"><h2>Start a script</h2><pre>"use strict";
+document.addEventListener("DOMContentLoaded", init);
+
+function init() {
+  // bind your events here
+}</pre></article>
+<article data-keys="queryselector queryselectorall dom selection"><h2>Select elements</h2><pre>const $list = document.querySelector("#list");      // first match
+const $items = document.querySelectorAll(".item"); // all matches
+const $link = $list.querySelector("li a");         // search inside</pre></article>
+<article data-keys="event binding click submit input change addeventlistener"><h2>Bind events</h2><pre>document.querySelector(".shoppingcart").addEventListener("click", showCart);
+document.querySelectorAll("button").forEach(($btn) =&gt; {
+  $btn.addEventListener("click", showCart);  // no () after the name
+});</pre></article>
+<article data-keys="form submit preventdefault value checkbox"><h2>Forms and input values</h2><pre>document.querySelector("form").addEventListener("submit", handleSubmit);
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const name = document.querySelector("#name").value;
+  const isChecked = document.querySelector("#agree").checked;
+}</pre></article>
+<article data-keys="e.target currenttarget"><h2>target and currentTarget</h2><pre>function handleClick(e) {
+  console.log(e.target);        // element that was clicked
+  console.log(e.currentTarget); // element with the listener
+}</pre></article>
+<article data-keys="event bubbling delegation dynamic elements"><h2>Delegation</h2><pre>document.querySelector("#list").addEventListener("click", handleClick);
+
+function handleClick(e) {
+  const $item = e.target.closest("li");
+  if (!$item) return;
+  $item.classList.toggle("selected");
+}</pre></article>
+<article data-keys="stoppropagation preventdefault bubble"><h2>Stop bubbling</h2><pre>e.stopPropagation(); // parents do not get the event
+e.preventDefault();  // no default action (link, form)</pre></article>
+<article data-keys="traversal closest parent child sibling"><h2>Traverse the DOM</h2><pre>$el.closest(".card");        // itself or an ancestor
+$card.querySelector("h2");    // a descendant
+$el.nextElementSibling;
+$el.previousElementSibling;</pre></article>
+<article data-keys="manipulation textcontent insertadjacenthtml template literal add"><h2>Change text and HTML</h2><pre>$title.textContent = "Hello";
+$list.insertAdjacentHTML("beforeend", `&lt;li data-id="${id}"&gt;${name}&lt;/li&gt;`);
+$list.innerHTML = ""; // empty it
+$item.remove();</pre></article>
+<article data-keys="classlist add remove toggle contains hide"><h2>Classes</h2><pre>$el.classList.add("hidden");
+$el.classList.remove("hidden");
+$el.classList.toggle("active");
+if ($el.classList.contains("active")) { }</pre></article>
+<article data-keys="dataset data- getattribute setattribute href"><h2>Data and attributes</h2><pre>// &lt;li data-seat-number="3"&gt;
+const seat = Number($li.dataset.seatNumber);
+$li.dataset.status = "taken";
+const url = $link.getAttribute("href");
+$img.setAttribute("alt", "Logo");</pre></article>
+<article data-keys="array foreach for of push includes iteration"><h2>Arrays</h2><pre>const names = ["Alex", "Maria"];
+names.push("John");
+names.includes("Alex"); // true
+names.forEach((name, index) =&gt; console.log(index, name));
+for (const name of names) console.log(name);</pre></article>
+<article data-keys="object for in keys values entries data structures"><h2>Objects</h2><pre>const prices = { vip: 50, regular: 20 };
+for (const key in prices) console.log(key, prices[key]);
+Object.entries(prices).forEach(([key, value]) =&gt; console.log(key, value));</pre></article>
+<article data-keys="find filter map sort collection"><h2>Arrays of objects</h2><pre>const people = [{ name: "Alex", age: 20 }, { name: "Maria", age: 19 }];
+const alex = people.find((p) =&gt; p.name === "Alex");
+const adults = people.filter((p) =&gt; p.age &gt;= 18);
+const names = people.map((p) =&gt; p.name);
+people.sort((a, b) =&gt; a.age - b.age);</pre></article>
+<article data-keys="named anonymous arrow function scope let const"><h2>Functions and scope</h2><pre>let total = 0;               // every function can see it
+function add(amount) {       // named
+  const result = total + amount; // only inside this function
+  total = result;
+}
+const double = (n) =&gt; n * 2; // arrow</pre></article>
+<article data-keys="=== compare type"><h2>Equality</h2><pre>5 === "5";        // false: different type
+[1, 2] === [1, 2]; // false: two different arrays</pre></article>
+<article data-keys="git clone commit push hand in repo"><h2>Clone and push</h2><pre>git clone &lt;repo-url&gt;
+cd &lt;folder&gt;
+git add .
+git commit -m "solution"
+git push</pre></article>
+<article data-keys="disallowed forbidden getelementbyid createelement for loop"><h2>Not allowed (lose points)</h2><pre>getElementById, getElementsByClassName, getElementsByTagName
+createElement, insertAdjacentElement
+regular for loops over arrays
+Any syntax error on load = 0/20</pre></article>
+</main>
+<script>
+"use strict";
+document.querySelector("input").addEventListener("input", (e) => {
+  const term = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("article").forEach(($a) => {
+    const text = `${$a.dataset.keys} ${$a.textContent}`.toLowerCase();
+    $a.classList.toggle("hidden", !text.includes(term));
+  });
+});
+</script></body></html>
